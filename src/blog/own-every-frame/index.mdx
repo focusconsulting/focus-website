@@ -1,0 +1,308 @@
+---
+title: "Own Every Frame"
+description: "We built a way for Focus to make videos without renting the components to build them."
+publishDate: 2026-12-11
+author: Iverson Diles
+published: false
+category: blog
+---
+
+{/* TODO: if you embed a Focus Motion video of this post here, add this ending back after "better quality.":
+
+Oh, and the video at the top of this post? Made with Focus Motion, from this post. Its music was generated in code.
+
+Every frame of it is ours.
+*/}
+
+When I was younger, I shared a YouTube channel with a friend. The thing that concerned me the most was the fact that at any moment I felt like I could get a strike, infringe on some kind of copyright, or jeopardize our channel.
+
+That worry came back when we started making videos here at Focus.
+
+Why videos?
+
+Well, one thing we're trying to do here is share valuable insights with folks who care, and one way we do that is our blog. We can always improve the content (and it's already really good haha), but better posts don't put more eyes on the blog.
+
+So how do we get more eyes on it?
+
+During an All Hands Engineering Huddle, a few comments in the Google Meet chat said "Video!"
+
+And that's where this story begins.
+
+We built Focus Motion: a skill that turns a blog post, a project update, or a pull request into a short, on-brand video.
+
+But this post is about the parts people don't think about: What is a video made of?
+
+## The hidden supply chain in a 30-second video
+
+While a short video looks like one thing, it's actually a stack of ingredients that each have their own owners.
+
+- Music from a stock library or an AI music generator.
+- Icons, fonts, and logos from packs with their own licenses.
+- Footage of an app or a website.
+- The engine that turns code into frames, which people rarely consider at all.
+
+Most individuals don't really care about what makes up those components. They only care about the output: the video.
+
+For Focus, this matters a bit more.
+
+We work in the public sector and have government clients. We want to produce videos of high quality without cutting corners. We want to try new things, but we want to be careful about how we do it.
+
+This is what "own every frame" means to me: when we produce a video, the means of producing it belong to us. It's not something we have to worry about belonging to someone else.
+
+Here's how each ingredient works in Focus Motion:
+
+| Ingredient | The usual route                     | What Focus Motion does                                                                                              |
+| :--------- | :---------------------------------- | :------------------------------------------------------------------------------------------------------------------ |
+| Music      | Stock library or AI music generator | Generated in code for five of six looks; the sixth plays public-domain (CC0) orchestra recordings[^vsco]            |
+| Engine     | A third-party rendering framework   | Our own engine, built on a headless browser[^engine]                                                                |
+| Icons      | Stock packs                         | MIT-licensed icons, or Google's Noto emoji (CC BY 4.0), credited automatically[^assets]                             |
+| Fonts      | Whatever the template ships         | Open-licensed fonts loaded through one approved path[^assets]                                                       |
+| Logos      | Downloaded image files              | The Focus wordmark is rebuilt as text; logo files fail the check[^assets]                                           |
+| Footage    | Screen grabs of anything            | Seed data in our own apps; live sites only within limits the user sets[^footage]                                    |
+
+## Music: keep it simple
+
+Remember my YouTube channel? Music was the scariest part.
+
+So why not license a stock library, or use an AI music generator?
+
+Honestly, simplicity.
+
+Each of our six looks has its own sound, generated in code, down to the key, the chords, the instruments and even the room it sounds like it's played in. There's nothing to license and nothing to get a strike for. And everyone still gets to tell the story they want to tell, in a style that feels like Focus.
+
+That worked great, until I wanted an orchestra.
+
+I wanted a look that "feels like a Disney film." (Who doesn't want that?)
+
+But how do you turn that feeling into actual sounds?
+
+That's what our second skill, **new-look**, is for. It starts with a few questions: three words for how it should feel, three it must not feel like, and any references I love or hate.
+
+Then it plays me blind rounds. Each round is two or three short clips over the same test video, labeled A, B and C in shuffled order. Every clip is mastered to the same loudness, so the louder one never wins.[^lufs] And each round changes only one thing: the instruments, the chords, the tempo or the room. All I have to do is pick one and say what's off with the others.
+
+<figure>
+  <svg viewBox="0 0 720 404" role="img" aria-label="Three blind audition clips labeled A, B and C, each eight seconds long and mastered to minus 14 LUFS, with clip B marked as picked. Shuffled labels, and every clip mastered to the same loudness, so the louder one never wins." style={{ width: "100%", height: "auto", display: "block" }}>
+    <rect x="0.75" y="0.75" width="718.5" height="402.5" rx="10" fill="#f7f5f2" stroke="#e0dbd5" stroke-width="1.5" />
+    <text x="48" y="54" fill="#6f655d" font-family="DM Sans, sans-serif" font-size="12" font-weight="600" letter-spacing="2.5">NEW-LOOK</text>
+    <text x="48" y="98" fill="#1a1a1a" font-family="DM Serif Display, Georgia, serif" font-size="34">Settle a style in <tspan fill="#C2410C">blind rounds</tspan></text>
+    <rect x="48" y="132" width="200" height="214" rx="10" fill="#ffffff" stroke="#e0dbd5" stroke-width="1.5" />
+    <text x="68" y="188" fill="#1a1a1a" font-family="DM Serif Display, Georgia, serif" font-size="44">A</text>
+    <text x="68" y="212" fill="#6f655d" font-family="DM Mono, ui-monospace, Menlo, monospace" font-size="12">clip · 0:08</text>
+    <path d="M70.0 255.9V268.1 M76.0 253.4V270.6 M82.0 248.7V275.3 M88.0 249.7V274.3 M94.0 244.4V279.6 M100.0 243.8V280.2 M106.0 245.2V278.8 M112.0 239.1V284.9 M118.0 243.3V280.7 M124.0 237.6V286.4 M130.0 241.4V282.6 M136.0 240.7V283.3 M142.0 235.9V288.1 M148.0 230.3V293.7 M154.0 239.9V284.1 M160.0 238.9V285.1 M166.0 234.2V289.8 M172.0 231.2V292.8 M178.0 237.0V287.0 M184.0 240.3V283.7 M190.0 236.0V288.0 M196.0 246.7V277.3 M202.0 241.9V282.1 M208.0 248.3V275.7 M214.0 251.2V272.8 M220.0 253.5V270.5 M226.0 255.9V268.1" stroke="#3a3a3a" stroke-width="2.4" stroke-linecap="round" fill="none" />
+    <rect x="68" y="315" width="96" height="6" rx="3" fill="#e0dbd5" />
+    <rect x="68" y="315" width="68" height="6" rx="3" fill="#C2410C" />
+    <text x="228" y="322" fill="#C2410C" font-family="DM Mono, ui-monospace, Menlo, monospace" font-size="12" text-anchor="end">−14 LUFS</text>
+    <rect x="260" y="132" width="200" height="214" rx="10" fill="#ffffff" stroke="#C2410C" stroke-width="2" />
+    <text x="280" y="188" fill="#1a1a1a" font-family="DM Serif Display, Georgia, serif" font-size="44">B</text>
+    <text x="280" y="212" fill="#6f655d" font-family="DM Mono, ui-monospace, Menlo, monospace" font-size="12">clip · 0:08</text>
+    <rect x="368" y="154" width="72" height="24" rx="12" fill="#C2410C" />
+    <text x="404" y="170" fill="#ffffff" font-family="DM Sans, sans-serif" font-size="11" font-weight="600" text-anchor="middle" letter-spacing="1.5">PICKED</text>
+    <path d="M282.0 256.0V268.0 M288.0 250.7V273.3 M294.0 251.3V272.7 M300.0 245.6V278.4 M306.0 247.9V276.1 M312.0 244.9V279.1 M318.0 235.8V288.2 M324.0 242.4V281.6 M330.0 236.2V287.8 M336.0 237.3V286.7 M342.0 236.5V287.5 M348.0 235.3V288.7 M354.0 239.0V285.0 M360.0 230.3V293.7 M366.0 240.4V283.6 M372.0 238.8V285.2 M378.0 242.0V282.0 M384.0 239.6V284.4 M390.0 238.9V285.1 M396.0 234.8V289.2 M402.0 242.0V282.0 M408.0 246.1V277.9 M414.0 246.5V277.5 M420.0 243.8V280.2 M426.0 251.6V272.4 M432.0 251.9V272.1 M438.0 255.8V268.2" stroke="#C2410C" stroke-width="2.4" stroke-linecap="round" fill="none" />
+    <rect x="280" y="315" width="96" height="6" rx="3" fill="#e0dbd5" />
+    <rect x="280" y="315" width="68" height="6" rx="3" fill="#C2410C" />
+    <text x="440" y="322" fill="#C2410C" font-family="DM Mono, ui-monospace, Menlo, monospace" font-size="12" text-anchor="end">−14 LUFS</text>
+    <rect x="472" y="132" width="200" height="214" rx="10" fill="#ffffff" stroke="#e0dbd5" stroke-width="1.5" />
+    <text x="492" y="188" fill="#1a1a1a" font-family="DM Serif Display, Georgia, serif" font-size="44">C</text>
+    <text x="492" y="212" fill="#6f655d" font-family="DM Mono, ui-monospace, Menlo, monospace" font-size="12">clip · 0:08</text>
+    <path d="M494.0 255.7V268.3 M500.0 252.7V271.3 M506.0 251.2V272.8 M512.0 244.6V279.4 M518.0 248.5V275.5 M524.0 242.6V281.4 M530.0 236.8V287.2 M536.0 243.8V280.2 M542.0 237.2V286.8 M548.0 235.3V288.7 M554.0 241.8V282.2 M560.0 236.9V287.1 M566.0 232.1V291.9 M572.0 235.4V288.6 M578.0 231.9V292.1 M584.0 239.8V284.2 M590.0 239.2V284.8 M596.0 241.6V282.4 M602.0 237.8V286.2 M608.0 234.6V289.4 M614.0 239.9V284.1 M620.0 240.2V283.8 M626.0 245.5V278.5 M632.0 245.3V278.7 M638.0 251.4V272.6 M644.0 253.0V271.0 M650.0 255.4V268.6" stroke="#3a3a3a" stroke-width="2.4" stroke-linecap="round" fill="none" />
+    <rect x="492" y="315" width="96" height="6" rx="3" fill="#e0dbd5" />
+    <rect x="492" y="315" width="68" height="6" rx="3" fill="#C2410C" />
+    <text x="652" y="322" fill="#C2410C" font-family="DM Mono, ui-monospace, Menlo, monospace" font-size="12" text-anchor="end">−14 LUFS</text>
+    <text x="48" y="378" fill="#4a4a4a" font-family="DM Sans, sans-serif" font-size="14">Shuffled labels, and every clip mastered to the same loudness, so the louder one never wins.</text>
+  </svg>
+</figure>
+
+Round one was three sounds, and one of them was a sound we already shipped. The verdict on all three?
+
+It was the worst set of sounds I ever heard in my life.
+
+Even the one we already had. Turns out you can't fake a whole orchestra with raw oscillators. So the storybook sound plays real recorded instruments from a public-domain (CC0) sample library, pinned to one exact version so it can't change on us. No credit needed.[^vsco]
+
+Round two had me ecstatic, in all honesty.
+
+Round three only tested the room, and I picked the biggest concert hall. The same sound had won twice, so we locked it in.
+
+Then we did the same for the look: stills first, then motion. That's where the sparkle trail came from.
+
+Here's the funny part. I asked for bouncy, cartoony animation. It built me two versions, and blind, I picked the calm one. Funny enough, I didn't actually want what I asked for, and the skill is built to catch that.
+
+None of it borrows a single melody, logo or image. And every round goes into a taste log in my own words, so anyone can see why each choice is what it is.
+
+Now anyone on the team can make their own style and add it on top of what's already there.
+
+## Why we built our own engine
+
+I'll be honest.
+
+When we first prototyped Focus Motion, we used Remotion.
+
+Why? Because Claude recommended it. A lot of people use Remotion, and a lot of people will use whatever library Claude suggests by default. And to be fair, Remotion is incredibly useful. It comes with a lot of great features, and I've seen so many good videos made with it.
+
+But picking a library should be a conscious decision, not something an AI hands you.
+
+For a company, the engine comes with its own terms.[^remotion] Bringing it in for the long term would mean Focus going through a whole process to decide whether we want that software in the house.
+
+Prototyping with it was totally fine, but signing up for it long term wasn't what we wanted.
+
+So about two weeks in, we moved Remotion out of the default path and built our own engine.[^engine]
+
+Every effect it gave us, like film grain and light leaks, we rewrote as our own code instead of copying it. Our tests fail if the default template so much as mentions Remotion.
+
+How do we know we didn't break anything? We rendered the same frames with both engines and compared them. They match at about 60 dB, which is a fancy way of saying you can't tell them apart.
+
+Bonus: a new video project went from about 1 GB of packages to under 100 MB.
+
+## Let the machine check the basics, leave the taste to people
+
+Nobody loves a checklist, so how can we defer that? With code.
+
+The idea came from Lauren Tan, an engineer on the Grok Bot team at SpaceXSI who created pstack. Her take: validation is a human step, but AI can validate certain things too. A skill that verifies your work is the most important part of an agent loop you can trust.[^pstack]
+
+<figure>
+  <svg viewBox="0 0 720 460" role="img" aria-label="An inverted pyramid of five tiers, from the wide top down to the tip: codebase, static analysis, verification, prose, and human review. Verification is highlighted. An arrow labeled cost points down toward the tip." style={{ width: "100%", height: "auto", display: "block" }}>
+    <rect x="0.75" y="0.75" width="718.5" height="458.5" rx="10" fill="#f7f5f2" stroke="#e0dbd5" stroke-width="1.5" />
+    <text x="48" y="54" fill="#6f655d" font-family="DM Sans, sans-serif" font-size="12" font-weight="600" letter-spacing="2.5">THE POTETO PYRAMID</text>
+    <text x="48" y="98" fill="#1a1a1a" font-family="DM Serif Display, Georgia, serif" font-size="34">How do I <tspan fill="#C2410C">trust</tspan> my agents more?</text>
+    <line x1="56" y1="148" x2="56" y2="402" stroke="#6f655d" stroke-width="1.5" />
+    <polygon points="50,400 62,400 56,412" fill="#6f655d" />
+    <text x="44" y="282" fill="#6f655d" font-family="DM Sans, sans-serif" font-size="15" text-anchor="middle" transform="rotate(-90 44 282)">cost</text>
+    <polygon points="90,140 490,140 450,196 130,196" fill="#ffffff" stroke="#e0dbd5" stroke-width="1.5" />
+    <line x1="478" y1="168" x2="506" y2="168" stroke="#e0dbd5" stroke-width="1.5" />
+    <text x="516" y="165" fill="#1a1a1a" font-family="DM Sans, sans-serif" font-size="16" font-weight="600">codebase</text>
+    <text x="516" y="183" fill="#6f655d" font-family="DM Sans, sans-serif" font-size="14">APIs, refactors</text>
+    <polygon points="130,196 450,196 410,252 170,252" fill="#ffffff" stroke="#e0dbd5" stroke-width="1.5" />
+    <line x1="438" y1="224" x2="506" y2="224" stroke="#e0dbd5" stroke-width="1.5" />
+    <text x="516" y="221" fill="#1a1a1a" font-family="DM Sans, sans-serif" font-size="16" font-weight="600">static analysis</text>
+    <text x="516" y="239" fill="#6f655d" font-family="DM Sans, sans-serif" font-size="14">lint, types, tests</text>
+    <polygon points="170,252 410,252 370,308 210,308" fill="#C2410C" stroke="#e0dbd5" stroke-width="1.5" />
+    <line x1="398" y1="280" x2="506" y2="280" stroke="#C2410C" stroke-width="1.5" />
+    <text x="516" y="277" fill="#C2410C" font-family="DM Sans, sans-serif" font-size="16" font-weight="600">verification</text>
+    <text x="516" y="295" fill="#6f655d" font-family="DM Sans, sans-serif" font-size="14">formal, runtime</text>
+    <polygon points="210,308 370,308 330,364 250,364" fill="#ffffff" stroke="#e0dbd5" stroke-width="1.5" />
+    <line x1="358" y1="336" x2="506" y2="336" stroke="#e0dbd5" stroke-width="1.5" />
+    <text x="516" y="333" fill="#1a1a1a" font-family="DM Sans, sans-serif" font-size="16" font-weight="600">prose</text>
+    <text x="516" y="351" fill="#6f655d" font-family="DM Sans, sans-serif" font-size="14">rules, skills, AGENTS.md</text>
+    <polygon points="250,364 330,364 290,420" fill="#ffffff" stroke="#e0dbd5" stroke-width="1.5" />
+    <line x1="318" y1="392" x2="506" y2="392" stroke="#e0dbd5" stroke-width="1.5" />
+    <text x="516" y="397" fill="#1a1a1a" font-family="DM Sans, sans-serif" font-size="16" font-weight="600">human review</text>
+  </svg>
+  <figcaption>Our redraw of Lauren Tan’s “poteto pyramid,” from her talk <a href="https://ai.engineer/talks/O_zcc6Xl12g-all-code-is-slop-except-mine?view=notes#slide-chapters-163500-frame-12">“All Code Is Slop (Except Mine)”</a> at AI Engineer Code Summit 2026 (2:43).</figcaption>
+</figure>
+
+That clicked for me.
+
+When we made our first videos, the quality was… not great. I'd send a video back again and again before it was even good enough for me to think about what I actually wanted.
+
+So we added twelve automatic checks that every video has to pass before anyone sees it.[^checks]
+
+AI can look at the stills. It can check that every cut lands on the beat of the music. It can make sure every icon is credited, no logo file sneaks in, and every number on screen has a source.
+
+By the time I watch a video, the only question left is taste. And taste belongs to the creator, the person making the content.
+
+## What this doesn't guarantee
+
+Now, the tool can't judge everything.
+
+It checks what it can: credits, fonts, logos, music, and the engine. But a person still decides whether footage of someone else's site, or a claim on screen, is fine to publish. Even the rules say so. The tool can prove a line of code exists, but whether the claim about it is true "stays the author's job."[^checks]
+
+Footage is the best example.
+
+Not every video goes public. Some are just for telling a story internally, and what to film is up to the person making it.
+
+But there are a few rules it never breaks:
+
+- It records our own apps on seed data, never real data.
+- It sticks to the sites the user names, and never signs in to a production site.
+- It always blurs password fields.
+- It flags people's names and faces so the user can decide what to do with them.[^footage]
+
+<figure>
+  <svg viewBox="0 0 720 688" role="img" aria-label="Four rules for footage that the tool never breaks: 1, seed data only: it records our own apps on seed data, never real data. 2, only sites you name, and it never signs in to a production site. 3, passwords blurred: every password field, every time. 4, names and faces flagged, so the person making it decides what to do with them." style={{ width: "100%", height: "auto", display: "block" }}>
+    <rect x="0.75" y="0.75" width="718.5" height="686.5" rx="10" fill="#f7f5f2" stroke="#e0dbd5" stroke-width="1.5" />
+    <text x="48" y="54" fill="#6f655d" font-family="DM Sans, sans-serif" font-size="12" font-weight="600" letter-spacing="2.5">WHAT IT NEVER BREAKS</text>
+    <text x="48" y="98" fill="#1a1a1a" font-family="DM Serif Display, Georgia, serif" font-size="34">Four rules for <tspan fill="#C2410C">footage</tspan></text>
+    <defs><filter id="footage-pw-blur" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="2.2" /></filter></defs>
+    <rect x="48" y="128" width="304" height="256" rx="10" fill="#ffffff" stroke="#e0dbd5" stroke-width="1.5" />
+    <rect x="66" y="146" width="268" height="112" rx="8" fill="#f7f5f2" stroke="#e0dbd5" stroke-width="1" />
+    <g transform="translate(200 202) scale(1.5) translate(-200 -202)"><path d="M174.0 178.0V226.0A26 8 0 0 0 226.0 226.0V178.0" fill="#ffffff" stroke="#1a1a1a" stroke-width="2" /><path d="M174.0 204.0A26 8 0 0 0 226.0 204.0" fill="none" stroke="#1a1a1a" stroke-width="2" /><ellipse cx="200.0" cy="178.0" rx="26" ry="8" fill="#ffffff" stroke="#1a1a1a" stroke-width="2" /><text x="200" y="200" fill="#C2410C" font-family="DM Mono, ui-monospace, Menlo, monospace" font-size="11" text-anchor="middle">seed</text></g>
+    <text x="66" y="288" fill="#C2410C" font-family="DM Mono, ui-monospace, Menlo, monospace" font-size="13">01</text>
+    <text x="66" y="316" fill="#1a1a1a" font-family="DM Serif Display, Georgia, serif" font-size="21">Seed data only</text>
+    <text x="66" y="342" fill="#4a4a4a" font-family="DM Sans, sans-serif" font-size="14">It records our own apps on seed data,</text>
+    <text x="66" y="362" fill="#4a4a4a" font-family="DM Sans, sans-serif" font-size="14">never real data.</text>
+    <rect x="368" y="128" width="304" height="256" rx="10" fill="#ffffff" stroke="#e0dbd5" stroke-width="1.5" />
+    <rect x="386" y="146" width="268" height="112" rx="8" fill="#f7f5f2" stroke="#e0dbd5" stroke-width="1" />
+    <g transform="translate(520 202) scale(1.3) translate(-520 -202)"><rect x="478.0" y="164.0" width="84" height="20" rx="4" fill="#ffffff" stroke="#e0dbd5" stroke-width="1" /><text x="483" y="177.5" fill="#1a1a1a" font-family="DM Mono, ui-monospace, Menlo, monospace" font-size="7.5">staging.test</text><path d="M547.0 174.0l2.5 2.5l4.5 -5" fill="none" stroke="#C2410C" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /><rect x="478.0" y="191.0" width="84" height="20" rx="4" fill="#ffffff" stroke="#e0dbd5" stroke-width="1" /><text x="483" y="204.5" fill="#1a1a1a" font-family="DM Mono, ui-monospace, Menlo, monospace" font-size="7.5">docs.example</text><path d="M547.0 201.0l2.5 2.5l4.5 -5" fill="none" stroke="#C2410C" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /><rect x="478.0" y="218.0" width="84" height="20" rx="4" fill="none" stroke="#b9b0a6" stroke-width="1" stroke-dasharray="3 2" /><text x="483" y="231.5" fill="#9a9086" font-family="DM Mono, ui-monospace, Menlo, monospace" font-size="7.5">anything else</text><line x1="483.0" y1="228.5" x2="542.0" y2="228.5" stroke="#9a9086" stroke-width="1" /></g>
+    <text x="386" y="288" fill="#C2410C" font-family="DM Mono, ui-monospace, Menlo, monospace" font-size="13">02</text>
+    <text x="386" y="316" fill="#1a1a1a" font-family="DM Serif Display, Georgia, serif" font-size="21">Only sites you name</text>
+    <text x="386" y="342" fill="#4a4a4a" font-family="DM Sans, sans-serif" font-size="14">And it never signs in to a</text>
+    <text x="386" y="362" fill="#4a4a4a" font-family="DM Sans, sans-serif" font-size="14">production site.</text>
+    <rect x="48" y="400" width="304" height="256" rx="10" fill="#ffffff" stroke="#e0dbd5" stroke-width="1.5" />
+    <rect x="66" y="418" width="268" height="112" rx="8" fill="#f7f5f2" stroke="#e0dbd5" stroke-width="1" />
+    <g transform="translate(200 474) scale(1.6) translate(-200 -474)"><text x="162" y="462" fill="#6f655d" font-family="DM Sans, sans-serif" font-size="8" font-weight="600" letter-spacing="1.5">PASSWORD</text><rect x="162.0" y="470.0" width="76" height="24" rx="4" fill="#ffffff" stroke="#e0dbd5" stroke-width="1" /><text x="168" y="486.5" fill="#1a1a1a" font-family="DM Mono, ui-monospace, Menlo, monospace" font-size="13" font-weight="600" filter="url(#footage-pw-blur)">hunter2!</text></g>
+    <text x="66" y="560" fill="#C2410C" font-family="DM Mono, ui-monospace, Menlo, monospace" font-size="13">03</text>
+    <text x="66" y="588" fill="#1a1a1a" font-family="DM Serif Display, Georgia, serif" font-size="21">Passwords blurred</text>
+    <text x="66" y="614" fill="#4a4a4a" font-family="DM Sans, sans-serif" font-size="14">Every password field, every time.</text>
+    <rect x="368" y="400" width="304" height="256" rx="10" fill="#ffffff" stroke="#e0dbd5" stroke-width="1.5" />
+    <rect x="386" y="418" width="268" height="112" rx="8" fill="#f7f5f2" stroke="#e0dbd5" stroke-width="1" />
+    <g transform="translate(520 474) scale(1.4) translate(-520 -474)"><circle cx="512.0" cy="462.0" r="12" fill="none" stroke="#1a1a1a" stroke-width="2" /><path d="M490.0 502.0A22 22 0 0 1 534.0 502.0" fill="none" stroke="#1a1a1a" stroke-width="2" /><line x1="542.0" y1="440.0" x2="542.0" y2="478.0" stroke="#C2410C" stroke-width="2" /><path d="M542.0 440.0H558.0L552.0 447.0L558.0 454.0H542.0Z" fill="#C2410C" /></g>
+    <text x="386" y="560" fill="#C2410C" font-family="DM Mono, ui-monospace, Menlo, monospace" font-size="13">04</text>
+    <text x="386" y="588" fill="#1a1a1a" font-family="DM Serif Display, Georgia, serif" font-size="21">Names and faces flagged</text>
+    <text x="386" y="614" fill="#4a4a4a" font-family="DM Sans, sans-serif" font-size="14">So the person making it decides</text>
+    <text x="386" y="634" fill="#4a4a4a" font-family="DM Sans, sans-serif" font-size="14">what to do with them.</text>
+  </svg>
+</figure>
+
+Focus Motion keeps what goes into a video clean, but you still have to use your own judgment.
+
+## Make it yours
+
+This is my favorite part.
+
+When you build a skill instead of buying an AI tool, it's yours. It can be personal. The company can shape it, and so can anyone who wants to pitch in. It runs in Claude Code, Codex, and Cursor.[^portable]
+
+And honestly? It makes things fun. Make something cool, share it, and suddenly you have another way to show your work.
+
+Want to try this at your company? Here's how we went about it.
+
+**Start with a use case.** We had two, and we're still testing them:
+
+- How do we turn a blog post into a LinkedIn video that draws people in?
+- How do we show that a feature actually works? A walkthrough film records a feature step by step, and only finishes if every step's expected result shows up on screen. So the finished video is also proof the feature worked.[^change]
+
+**Work backwards.** Build something, then check if it's feasible.
+
+**Make the conscious decision.** Do you want a library that handles the rendering and all of that, or do you want to build it in-house?
+
+If in-house, what kind of videos are you making? 3D? Motion graphics? That answer will shape how you build the tools.
+
+## What surprised me
+
+How fun it is.
+
+Fun to watch motion graphics. Fun to make them.
+
+But also how much easier short-form content is to take in when the information moves. In my experience, take a fact or a figure and move it, and it's easier to remember.
+
+So what's next?
+
+Hopefully voiceovers. Maybe open-sourcing some of the rendering engine. And definitely more styles and better quality.
+
+[^vsco]: The orchestral sound uses [VSCO 2 Community Edition](https://github.com/sgossner/VSCO-2-CE), released under CC0 1.0, pinned to a single commit.
+
+[^engine]: Focus Motion renders with Playwright's Chromium by default. Remotion remains available as an optional engine but is not installed in new projects, and the repository keeps none of its code.
+
+[^assets]: Icons come only from [useAnimations](https://github.com/useAnimations/react-useanimations) (MIT) or [Animated Noto Emoji](https://googlefonts.github.io/noto-emoji-animation/) (CC BY 4.0). Every Noto icon gets the credit line its license asks for, written automatically and checked before delivery. The fonts are DM Serif Display, DM Sans, DM Mono, and Open Sans from Google Fonts, all under the SIL Open Font License.
+
+[^footage]: Recording a live site requires the user to name the allowed sites, whether to sign in, and actions to never take (by default: no submitting, buying, posting, or messaging). Sign-in happens only on a staging or test host with a test account. Footage of a site that isn't ours is credited as "Footage of &lt;site&gt;, recorded &lt;date&gt;" and never implies endorsement.
+
+[^lufs]: Every audition clip is mastered to −14 LUFS, the loudness target the finished videos use.
+
+[^remotion]: See Remotion's [license](https://www.remotion.dev/license) for its current terms for companies.
+
+[^pstack]: Lauren Tan (@poteto) on [verification skills in pstack](https://x.com/poteto/status/2093414407196012990). Focus Motion's own verify skill follows the same pattern: it runs the real scripts, captures proof, and is organized by a feature map.
+
+[^checks]: The twelve checks cover format, length, scene structure, transitions timed to the music's beat, a shared element that carries across scenes, camera motion, minimum text size, photosensitivity (flash limits per WCAG 2.3.1), audio loudness, motion, sourced facts, and credits.
+
+[^portable]: One skill folder, loaded as a Claude Code plugin or as an agent skill by Codex and Cursor.
+
+[^change]: Change films do the same for a pull request: before and after footage of the app on seed data, and every claim tied to the line of code that proves it.
